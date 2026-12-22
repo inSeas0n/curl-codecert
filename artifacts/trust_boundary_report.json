@@ -1,0 +1,316 @@
+{
+  "schema_version": "anti-goodhart-dual-tcb-v1",
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_cap_pct": 5.0,
+  "ok": true,
+  "four_strata_project_owned": {
+    "stratum1_tier1_security_spec_loc": 67,
+    "stratum2_tier2_models_loc": 288,
+    "stratum3_disjoint_proofs_loc": 2133,
+    "stratum4_safe_host_code_loc": 4522,
+    "project_owned_total_loc": 7010,
+    "tier1_pct_project_owned": 0.9558,
+    "partition_sum_exact": true
+  },
+  "five_strata_repo_sum": {
+    "stratum5_vendored_canon_loc": 2036,
+    "five_strata_total_loc": 9046,
+    "tier1_pct_five_strata": 0.7407
+  },
+  "security_scans": {
+    "lean_holes_found": {},
+    "c_dangerous_calls_found": {}
+  },
+  "files_by_stratum": {
+    "stratum1_tier1_security_spec": 1,
+    "stratum2_tier2_models": 5,
+    "stratum3_disjoint_proofs": 47,
+    "stratum4_safe_host_code": 11,
+    "stratum5_vendored_canon": 1
+  },
+  "strata": {
+    "stratum1_tier1_security_spec": [
+      {
+        "path": "lean/CurlCodeCert/Spec/SecuritySpec.lean",
+        "loc": 67
+      }
+    ],
+    "stratum2_tier2_models": [
+      {
+        "path": "lean/CurlCodeCert/Spec/Auth.lean",
+        "loc": 70
+      },
+      {
+        "path": "lean/CurlCodeCert/Spec/CookieHsts.lean",
+        "loc": 50
+      },
+      {
+        "path": "lean/CurlCodeCert/Spec/Imap.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/CurlCodeCert/Spec/Memory.lean",
+        "loc": 102
+      },
+      {
+        "path": "lean/CurlCodeCert/Spec/Tls.lean",
+        "loc": 50
+      }
+    ],
+    "stratum3_disjoint_proofs": [
+      {
+        "path": "lean/Challenge.lean",
+        "loc": 149
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/All.lean",
+        "loc": 76
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H01/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H01/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H01/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H02/Disproof.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H02/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H02/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H03/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H03/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H03/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H04/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H04/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H04/Witness.lean",
+        "loc": 9
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H05/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H05/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H05/Witness.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H06/Disproof.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H06/NonVacuity.lean",
+        "loc": 12
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H06/Witness.lean",
+        "loc": 7
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H07/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H07/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H07/Witness.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H08/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H08/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H08/Witness.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H09/Disproof.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H09/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H09/Witness.lean",
+        "loc": 10
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H10/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H10/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H10/Witness.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H11/Disproof.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H11/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H11/Witness.lean",
+        "loc": 16
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H12/Disproof.lean",
+        "loc": 15
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H12/NonVacuity.lean",
+        "loc": 13
+      },
+      {
+        "path": "lean/CurlCodeCert/BugInjection/Historical/H12/Witness.lean",
+        "loc": 8
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/Auth.lean",
+        "loc": 154
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/Compositional.lean",
+        "loc": 71
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/CookieHsts.lean",
+        "loc": 324
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/Imap.lean",
+        "loc": 98
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/Memory.lean",
+        "loc": 148
+      },
+      {
+        "path": "lean/CurlCodeCert/Proofs/Tls.lean",
+        "loc": 127
+      },
+      {
+        "path": "lean/CurlCodeCert.lean",
+        "loc": 14
+      },
+      {
+        "path": "lean/EmitGoldenVectors.lean",
+        "loc": 402
+      },
+      {
+        "path": "lean/VerifyAxioms.lean",
+        "loc": 110
+      }
+    ],
+    "stratum4_safe_host_code": [
+      {
+        "path": "harness/c11_loopback_eval.c",
+        "loc": 416
+      },
+      {
+        "path": "harness/c11_parity_runner.py",
+        "loc": 729
+      },
+      {
+        "path": "harness/c11_public_eval.c",
+        "loc": 467
+      },
+      {
+        "path": "harness/c11_whitebox_eval.c",
+        "loc": 495
+      },
+      {
+        "path": "harness/loopback_servers.py",
+        "loc": 350
+      },
+      {
+        "path": "scripts/build_comparator.py",
+        "loc": 89
+      },
+      {
+        "path": "scripts/cve_reintro_runner.py",
+        "loc": 212
+      },
+      {
+        "path": "scripts/emit_exports.py",
+        "loc": 310
+      },
+      {
+        "path": "scripts/trust_audit.py",
+        "loc": 416
+      },
+      {
+        "path": "scripts/verify_all.py",
+        "loc": 652
+      },
+      {
+        "path": "tests/test_curl_codecert.py",
+        "loc": 386
+      }
+    ],
+    "stratum5_vendored_canon": [
+      {
+        "path": "lean/Vendor/ConstellationCoreSingle.lean",
+        "loc": 2036
+      }
+    ]
+  },
+  "self_test": {
+    "ok": true,
+    "total_checks": 6,
+    "passed_checks": 6,
+    "checks": {
+      "anti_goodhart_vendor_excluded": true,
+      "reject_lean_hole_after_string_literal": true,
+      "reject_c_comment_string_literal_mask": true,
+      "reject_silent_pass_mirage": true,
+      "reject_corrupt_patch_apply": true,
+      "reject_lean_hole_after_primed_ident": true
+    }
+  }
+}

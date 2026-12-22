@@ -1,0 +1,17 @@
+--- a/lib/mime.c
++++ b/lib/mime.c
+@@ -1127,14 +1127,6 @@
+     part = mime->firstpart;
+     if(part) {
+       mime->firstpart = part->nextpart;
+-      if(part->kind == MIMEKIND_MULTIPART && part->arg &&
+-         part->freefunc == mime_subparts_free) {
+-        curl_mime *subparts = (curl_mime *)part->arg;
+-        part->freefunc = NULL;
+-        cleanup_part_content(part);
+-        subparts->parent = mime->parent;
+-        mime->parent = (curl_mimepart *)subparts;
+-      }
+       Curl_mime_cleanpart(part);
+       curlx_free(part);
+     }

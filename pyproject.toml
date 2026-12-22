@@ -1,0 +1,22 @@
+[project]
+name = "curl-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 real-code formal verification of curl/curl curl-8_24_0 with WSL2 ASan+UBSan C11 parity and isolated CVE reintroduction."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

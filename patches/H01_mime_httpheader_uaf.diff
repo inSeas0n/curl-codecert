@@ -1,0 +1,13 @@
+--- a/lib/setopt.c
++++ b/lib/setopt.c
+@@ -1365,10 +1365,6 @@
+     s->a.headers = Curl_frzn_strs_from_slist(slist);
+     if(slist && !s->a.headers)
+       result = CURLE_OUT_OF_MEMORY;
+-#ifndef CURL_DISABLE_MIME
+-    if(data->set.a.mimepostp)
+-      curl_mime_headers(data->set.a.mimepostp, NULL, 0);
+-#endif
+     break;
+ #endif
+ #ifndef CURL_DISABLE_TELNET

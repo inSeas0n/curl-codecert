@@ -1,0 +1,11 @@
+--- a/lib/transfer.c
++++ b/lib/transfer.c
+@@ -579,8 +579,6 @@
+    * still pending (a follow or auth retry that failed). This is a new
+    * transfer, so drop those readers now instead of letting a later upload
+    * read from them. */
+-  data->req.rewind_read = FALSE;
+-  Curl_client_reset(data);
+   Curl_headers_cleanup(data);
+   return result;
+ }

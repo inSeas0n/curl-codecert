@@ -1,0 +1,16 @@
+--- a/lib/imap.c
++++ b/lib/imap.c
+@@ -892,13 +892,6 @@
+    * into account. Especially crlf conversions which make the size
+    * unpredictable, e.g. -1. */
+   data->state.infilesize = Curl_creader_total_length(data);
+-  if(data->state.infilesize < 0) {
+-    if(data->set.crlf)
+-      failf(data, "Cannot APPEND with CRLF conversion making size unknown");
+-    else
+-      failf(data, "Cannot APPEND with unknown input file size");
+-    return CURLE_UPLOAD_FAILED;
+-  }
+ 
+   /* Make sure the mailbox is in the correct atom format */
+   mailbox = imap_atom(imap->mailbox, FALSE);

@@ -1,0 +1,12 @@
+--- a/lib/vtls/vtls_scache.c
++++ b/lib/vtls/vtls_scache.c
+@@ -248,8 +248,7 @@
+   *ppeer_key = NULL;
+   curlx_dyn_init(&buf, 10 * 1024);
+ 
+-  result = curlx_dyn_addf(&buf, "%s:%s:%d:KEY-V3",
+-                          peer->origin->scheme->name,
++  result = curlx_dyn_addf(&buf, "%s:%d:KEY-V2",
+                           peer->origin->hostname, peer->origin->port);
+   if(result)
+     goto out;

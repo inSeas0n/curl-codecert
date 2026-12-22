@@ -1,0 +1,169 @@
+{
+  "schema_version": "curl-cve-reintro-receipt-v1",
+  "target": "curl/curl curl-8_24_0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2026-125700",
+      "target_file": "lib/setopt.c",
+      "patch": "patches/H01_mime_httpheader_uaf.diff",
+      "patch_sha256": "c6f4a2708f805a3bf1895938f5b84c43a5292aa37713f2c943f0667efc01e9e4",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H01_MIME_HTTPHEADER_UAF"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2026-111954",
+      "target_file": "lib/transfer.c",
+      "patch": "patches/H02_pretransfer_rewind_reset.diff",
+      "patch_sha256": "b32575bf6b5bab478a099767f9afbfdcd042121bfb260111338c6118ad8f87a4",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H02_PRETRANSFER_REWIND_STALE"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2026-92391",
+      "target_file": "lib/mime.c",
+      "patch": "patches/H03_mime_free_recursion.diff",
+      "patch_sha256": "013f280556393449e8e1e5d027daeb1e3c67cf9d42f8d87b0d42ad3551883c7e",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H03_MIME_FREE_RECURSION"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2026-3783",
+      "target_file": "lib/http.c",
+      "patch": "patches/H04_bearer_cross_origin_leak.diff",
+      "patch_sha256": "f73abc3c41ce25ec74d3d9eb873055574fa5791d165dabe8428b9f3cb04efc0e",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H04_BEARER_CROSS_ORIGIN_LEAK"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2026-9079",
+      "target_file": "lib/setopt.c",
+      "patch": "patches/H05_proxyuserpwd_clear.diff",
+      "patch_sha256": "4d216aa2c7125d332f9892c3a32fdfa7477be5dcbe904aabaec29c8698fca265",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H05_PROXYUSERPWD_STALE_PASS"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2026-11856",
+      "target_file": "lib/http_digest.c",
+      "patch": "patches/H06_digest_stale_origin_flush.diff",
+      "patch_sha256": "921338b9190e0520fcbb5e2b98369abdf0e18fab54c997b20bbec8a973d8a864",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H06_DIGEST_STALE_ORIGIN_REUSE"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2026-80255",
+      "target_file": "lib/cookie.c",
+      "patch": "patches/H07_cookie_tab_ctl_octets.diff",
+      "patch_sha256": "d8ad92e93d97a35d73ee8917ad75e6a44d2ebc6d65e894466ebfc3b243529272",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H07_COOKIE_TAB_CTL_ACCEPTED"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2026-87862",
+      "target_file": "lib/hsts.c",
+      "patch": "patches/H08_hsts_exact_match.diff",
+      "patch_sha256": "cc987818034e589f483702bc692a8900d620672afae3a90121b00df57cdfb7b8",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H08_HSTS_SUBDOMAIN_SHADOW"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2026-111950",
+      "target_file": "lib/vtls/vtls_scache.c",
+      "patch": "patches/H09_scache_key_scheme.diff",
+      "patch_sha256": "ee12ba749594e894da251f0f3ce61a6ddcc05d927d62abb239a253ca6edf911b",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H09_SCACHE_KEY_SCHEME_COLLISION"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-80230",
+      "target_file": "lib/vtls/openssl.c",
+      "patch": "patches/H10_ossl_pinned_key_nocert.diff",
+      "patch_sha256": "91f4532b0ba4bcb5626c21478176231f058d95ae9befdc42a59e2fdd2aa961c9",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H10_PINNED_KEY_NOCERT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2026-4873",
+      "target_file": "lib/url.c",
+      "patch": "patches/H11_starttls_reuse_cleartext.diff",
+      "patch_sha256": "33cc54b3893a23634c9e220c3ef9d0f80676d87dabdc98666162e788d1d52ada",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H11_STARTTLS_CLEARTEXT_REUSE"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2026-87864",
+      "target_file": "lib/imap.c",
+      "patch": "patches/H12_imap_append_crlf_len.diff",
+      "patch_sha256": "83776f43d28a46ddaa501534f131f76b2cb99ac82ab2361442b332cd2f5231d3",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H12_IMAP_APPEND_CRLF_LEN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "curl-c11-parity-receipt-v1",
+  "target": "curl/curl curl-8_24_0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "tarball_sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+  "golden_vectors_sha256": "83238c3742c8614bcd18d1f29b13a52a3266880631f706090d84ad52020cc111",
+  "compiler": "gcc 13.3.0 -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "harness_binaries": {
+    "c11_public_eval": [
+      "H01",
+      "H03",
+      "H05",
+      "H08"
+    ],
+    "c11_loopback_eval": [
+      "H02",
+      "H04",
+      "H06",
+      "H12"
+    ],
+    "c11_whitebox_eval": [
+      "H07",
+      "H09",
+      "H10",
+      "H11"
+    ]
+  },
+  "boundary_tiers": {
+    "pure_public_api": [
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H08",
+      "H12"
+    ],
+    "linked_libcurl_internal": [
+      "H01",
+      "H07",
+      "H09",
+      "H10"
+    ],
+    "sole_tu_include": [
+      "H11"
+    ]
+  },
+  "total_vectors": 144,
+  "matched_vectors": 144,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "asan_ubsan_errors": 0,
+  "zero_day_embargo_triggered": false,
+  "verdict": "PASS_EXACT_PARITY",
+  "per_case": {
+    "H01": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H02": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H03": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H04": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H05": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H06": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H07": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H08": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H09": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H10": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H11": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H12": {
+      "total": 12,
+      "matched": 12,
+      "accept": 6,
+      "reject": 6
+    }
+  },
+  "mismatches": [],
+  "sanitizer_error_details": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "connectome.trust_audit.boundary.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_BOUNDARY_WITHIN_BUDGET",
+  "repo_root": ".",
+  "max_unverified_ratio": 0.05,
+  "fail_on_sorry": true,
+  "files_scanned": 65,
+  "lean_files_scanned": 54,
+  "total_loc": 8960,
+  "machine_verified_loc": 4524,
+  "safe_host_loc": 4436,
+  "boundary_loc": 0,
+  "beta_audit": 0.0,
+  "sorry_count": 0,
+  "critical_lean_hole_count": 0,
+  "boundary_count": 0,
+  "tainted_lean_files": [],
+  "boundary_items": [],
+  "gpu_vram_mib": 0
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": "curl-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/curl/curl",
+  "upstream_tag": "curl-8_24_0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "language": "c",
+  "compiler": "WSL2 Ubuntu gcc 13.3.0 -std=c11 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "patch_cwd": "third_party/curl-8.24.0",
+  "verifier_cwd": ".",
+  "timeout_sec": 120,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "neg",
+    "tests",
+    "packages",
+    "projects",
+    "plan9",
+    "CMake",
+    "m4",
+    "src"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-125700",
+      "target_file": "lib/setopt.c",
+      "description": "Revert CURLOPT_HTTPHEADER clearing mimepostp->userheaders (lib/setopt.c:1368-1371)",
+      "patch": "patches/H01_mime_httpheader_uaf.diff",
+      "patch_sha256": "c6f4a2708f805a3bf1895938f5b84c43a5292aa37713f2c943f0667efc01e9e4",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H01.h01_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H01_MIME_HTTPHEADER_UAF"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-111954",
+      "target_file": "lib/transfer.c",
+      "description": "Revert Curl_pretransfer rewind_read = FALSE and Curl_client_reset(data) (lib/transfer.c:582-583)",
+      "patch": "patches/H02_pretransfer_rewind_reset.diff",
+      "patch_sha256": "b32575bf6b5bab478a099767f9afbfdcd042121bfb260111338c6118ad8f87a4",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H02.h02_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H02_PRETRANSFER_REWIND_STALE"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-92391",
+      "target_file": "lib/mime.c",
+      "description": "Revert iterative multipart unlinking in curl_mime_free (lib/mime.c:1130-1137)",
+      "patch": "patches/H03_mime_free_recursion.diff",
+      "patch_sha256": "013f280556393449e8e1e5d027daeb1e3c67cf9d42f8d87b0d42ad3551883c7e",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H03.h03_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H03_MIME_FREE_RECURSION"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-3783",
+      "target_file": "lib/http.c",
+      "description": "Revert origin-scoped CURLAUTH_BEARER creds/host check across redirects (lib/http.c:302-308,685-692,742,798-804)",
+      "patch": "patches/H04_bearer_cross_origin_leak.diff",
+      "patch_sha256": "f73abc3c41ce25ec74d3d9eb873055574fa5791d165dabe8428b9f3cb04efc0e",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H04.h04_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H04_BEARER_CROSS_ORIGIN_LEAK"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-9079",
+      "target_file": "lib/setopt.c",
+      "description": "Revert unconditional CURL_EASY_STR_CLEAR of STRING_PROXYUSERNAME/PASSWORD (lib/setopt.c:1642-1643)",
+      "patch": "patches/H05_proxyuserpwd_clear.diff",
+      "patch_sha256": "4d216aa2c7125d332f9892c3a32fdfa7477be5dcbe904aabaec29c8698fca265",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H05.h05_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H05_PROXYUSERPWD_STALE_PASS"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-11856",
+      "target_file": "lib/http_digest.c",
+      "description": "Revert digest_flush_stale(data, digest, origin, creds) on origin/creds change (lib/http_digest.c:145)",
+      "patch": "patches/H06_digest_stale_origin_flush.diff",
+      "patch_sha256": "921338b9190e0520fcbb5e2b98369abdf0e18fab54c997b20bbec8a973d8a864",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H06.h06_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H06_DIGEST_STALE_ORIGIN_REUSE"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-80255",
+      "target_file": "lib/cookie.c",
+      "description": "Revert got_tab and bad_octets CTL/embedded-tab rejection in parse_cookie_header (lib/cookie.c:605-663)",
+      "patch": "patches/H07_cookie_tab_ctl_octets.diff",
+      "patch_sha256": "d8ad92e93d97a35d73ee8917ad75e6a44d2ebc6d65e894466ebfc3b243529272",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H07.h07_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H07_COOKIE_TAB_CTL_ACCEPTED"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-87862",
+      "target_file": "lib/hsts.c",
+      "description": "Revert exact-match hsts_check(h, host, hostlen, FALSE) to subdomain match TRUE (lib/hsts.c:496)",
+      "patch": "patches/H08_hsts_exact_match.diff",
+      "patch_sha256": "cc987818034e589f483702bc692a8900d620672afae3a90121b00df57cdfb7b8",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H08.h08_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H08_HSTS_SUBDOMAIN_SHADOW"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-111950",
+      "target_file": "lib/vtls/vtls_scache.c",
+      "description": "Revert scheme-qualified KEY-V3 session cache key to scheme-less KEY-V2 (lib/vtls/vtls_scache.c:251-253)",
+      "patch": "patches/H09_scache_key_scheme.diff",
+      "patch_sha256": "ee12ba749594e894da251f0f3ce61a6ddcc05d927d62abb239a253ca6edf911b",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H09.h09_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H09_SCACHE_KEY_SCHEME_COLLISION"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-80230",
+      "target_file": "lib/vtls/openssl.c",
+      "description": "Revert !conn_config->pinned_key guard when peer presents no cert (lib/vtls/openssl.c:4820-4821)",
+      "patch": "patches/H10_ossl_pinned_key_nocert.diff",
+      "patch_sha256": "91f4532b0ba4bcb5626c21478176231f058d95ae9befdc42a59e2fdd2aa961c9",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H10.h10_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H10_PINNED_KEY_NOCERT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-4873",
+      "target_file": "lib/url.c",
+      "description": "Revert else if(m->require_tls) return FALSE cleartext STARTTLS reuse guard (lib/url.c:768-770)",
+      "patch": "patches/H11_starttls_reuse_cleartext.diff",
+      "patch_sha256": "33cc54b3893a23634c9e220c3ef9d0f80676d87dabdc98666162e788d1d52ada",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H11.h11_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H11_STARTTLS_CLEARTEXT_REUSE"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-87864",
+      "target_file": "lib/imap.c",
+      "description": "Revert infilesize < 0 rejection before IMAP APPEND literal framing (lib/imap.c:894-901)",
+      "patch": "patches/H12_imap_append_crlf_len.diff",
+      "patch_sha256": "83776f43d28a46ddaa501534f131f76b2cb99ac82ab2361442b332cd2f5231d3",
+      "patch_cwd": "third_party/curl-8.24.0",
+      "verifier_cmd": [
+        "python",
+        "scripts/cve_reintro_runner.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "CurlCodeCert.BugInjection.Historical.H12.h12_buggy_disproof",
+      "expected_tokens": [
+        "WITNESS_H12_IMAP_APPEND_CRLF_LEN"
+      ]
+    }
+  ]
+}

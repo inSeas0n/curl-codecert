@@ -1,0 +1,12 @@
+--- a/lib/url.c
++++ b/lib/url.c
+@@ -765,9 +765,6 @@
+     if(!Curl_ssl_conn_config_match(m->data, &m->ssl_config, conn, FALSE))
+       return FALSE;
+   }
+-  else if(m->require_tls)
+-    /* a clear-text STARTTLS protocol with required TLS */
+-    return FALSE;
+   return TRUE;
+ }
+ 

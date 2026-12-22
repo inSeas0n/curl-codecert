@@ -1,0 +1,1308 @@
+{
+  "schema_version": "1.0",
+  "project": "CurlCodeCert",
+  "upstream_tag": "curl-8_24_0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "total_vectors": 144,
+  "expected_ones": 72,
+  "expected_zeros": 72,
+  "vectors": [
+    {
+      "id": "H01-01",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "single_hdr_no_replace_orig",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 1, "replace_http_header": false, "replace_with_null": false, "dup_handle": false}
+    },
+    {
+      "id": "H01-02",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "two_hdrs_no_replace_orig",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 2, "replace_http_header": false, "replace_with_null": false, "dup_handle": false}
+    },
+    {
+      "id": "H01-03",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "three_hdrs_no_replace_dup",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 3, "replace_http_header": false, "replace_with_null": false, "dup_handle": true}
+    },
+    {
+      "id": "H01-04",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "single_hdr_no_replace_nullflag",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 1, "replace_http_header": false, "replace_with_null": true, "dup_handle": false}
+    },
+    {
+      "id": "H01-05",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "two_hdrs_no_replace_dup_nullflag",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 2, "replace_http_header": false, "replace_with_null": true, "dup_handle": true}
+    },
+    {
+      "id": "H01-06",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "five_hdrs_no_replace_dup",
+      "expected_bit": 1,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 5, "replace_http_header": false, "replace_with_null": false, "dup_handle": true}
+    },
+    {
+      "id": "H01-07",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "cve_witness_replace_new_dup",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 2, "replace_http_header": true, "replace_with_null": false, "dup_handle": true}
+    },
+    {
+      "id": "H01-08",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "replace_with_null_dup",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 2, "replace_http_header": true, "replace_with_null": true, "dup_handle": true}
+    },
+    {
+      "id": "H01-09",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "replace_with_new_orig",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 1, "replace_http_header": true, "replace_with_null": false, "dup_handle": false}
+    },
+    {
+      "id": "H01-10",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "replace_with_null_orig",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 4, "replace_http_header": true, "replace_with_null": true, "dup_handle": false}
+    },
+    {
+      "id": "H01-11",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "no_mimepost_attached",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": false, "initial_hdr_count": 2, "replace_http_header": false, "replace_with_null": false, "dup_handle": false}
+    },
+    {
+      "id": "H01-12",
+      "bug_id": "H01",
+      "cve": "CVE-2026-125700",
+      "pillar": "memory",
+      "label": "zero_initial_headers_dup",
+      "expected_bit": 0,
+      "inputs": {"has_mimepost": true, "initial_hdr_count": 0, "replace_http_header": false, "replace_with_null": false, "dup_handle": true}
+    },
+    {
+      "id": "H02-01",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "cve_witness_redirect_fail_put_128",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 128, "is_put": true, "server_status_ok": true}
+    },
+    {
+      "id": "H02-02",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_put_1024",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 1024, "is_put": true, "server_status_ok": true}
+    },
+    {
+      "id": "H02-03",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_put_16",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 16, "is_put": true, "server_status_ok": true}
+    },
+    {
+      "id": "H02-04",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_put_empty",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 0, "is_put": true, "server_status_ok": true}
+    },
+    {
+      "id": "H02-05",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_get_64",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 64, "is_put": false, "server_status_ok": true}
+    },
+    {
+      "id": "H02-06",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "clean_prior_put_256",
+      "expected_bit": 1,
+      "inputs": {"prior_redirect_fail": false, "upload_body_len": 256, "is_put": true, "server_status_ok": true}
+    },
+    {
+      "id": "H02-07",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_put_128_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 128, "is_put": true, "server_status_ok": false}
+    },
+    {
+      "id": "H02-08",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_put_512_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 512, "is_put": true, "server_status_ok": false}
+    },
+    {
+      "id": "H02-09",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "clean_prior_put_128_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": false, "upload_body_len": 128, "is_put": true, "server_status_ok": false}
+    },
+    {
+      "id": "H02-10",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "clean_prior_put_empty_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": false, "upload_body_len": 0, "is_put": true, "server_status_ok": false}
+    },
+    {
+      "id": "H02-11",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "redirect_fail_get_64_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": true, "upload_body_len": 64, "is_put": false, "server_status_ok": false}
+    },
+    {
+      "id": "H02-12",
+      "bug_id": "H02",
+      "cve": "CVE-2026-111954",
+      "pillar": "memory",
+      "label": "clean_prior_get_32_srv500",
+      "expected_bit": 0,
+      "inputs": {"prior_redirect_fail": false, "upload_body_len": 32, "is_put": false, "server_status_ok": false}
+    },
+    {
+      "id": "H03-01",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "cve_witness_depth_2048_lim_64",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 2048, "stack_limit_kib": 64, "part_count": 2048, "null_mime": false}
+    },
+    {
+      "id": "H03-02",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "depth_512_lim_32",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 512, "stack_limit_kib": 32, "part_count": 512, "null_mime": false}
+    },
+    {
+      "id": "H03-03",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "depth_4096_lim_64",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 4096, "stack_limit_kib": 64, "part_count": 4096, "null_mime": false}
+    },
+    {
+      "id": "H03-04",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "boundary_min_stack_16_depth_100",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 100, "stack_limit_kib": 16, "part_count": 100, "null_mime": false}
+    },
+    {
+      "id": "H03-05",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "flat_single_part",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 1, "stack_limit_kib": 64, "part_count": 1, "null_mime": false}
+    },
+    {
+      "id": "H03-06",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "depth_8192_lim_128",
+      "expected_bit": 1,
+      "inputs": {"nesting_depth": 8192, "stack_limit_kib": 128, "part_count": 8192, "null_mime": false}
+    },
+    {
+      "id": "H03-07",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "null_mime_zero_parts",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 0, "stack_limit_kib": 64, "part_count": 0, "null_mime": true}
+    },
+    {
+      "id": "H03-08",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "null_mime_nonzero_meta",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 10, "stack_limit_kib": 64, "part_count": 10, "null_mime": true}
+    },
+    {
+      "id": "H03-09",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "zero_part_count",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 10, "stack_limit_kib": 64, "part_count": 0, "null_mime": false}
+    },
+    {
+      "id": "H03-10",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "stack_budget_8kib_too_small",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 100, "stack_limit_kib": 8, "part_count": 100, "null_mime": false}
+    },
+    {
+      "id": "H03-11",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "boundary_stack_15kib_too_small",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 2048, "stack_limit_kib": 15, "part_count": 2048, "null_mime": false}
+    },
+    {
+      "id": "H03-12",
+      "bug_id": "H03",
+      "cve": "CVE-2026-92391",
+      "pillar": "memory",
+      "label": "zero_stack_budget",
+      "expected_bit": 0,
+      "inputs": {"nesting_depth": 1, "stack_limit_kib": 0, "part_count": 1, "null_mime": false}
+    },
+    {
+      "id": "H04-01",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "direct_200_with_bearer",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 200}
+    },
+    {
+      "id": "H04-02",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "same_host_302_with_bearer",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": true, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 302}
+    },
+    {
+      "id": "H04-03",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "same_host_301_with_bearer",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": true, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 301}
+    },
+    {
+      "id": "H04-04",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "same_host_307_with_bearer",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": true, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 307}
+    },
+    {
+      "id": "H04-05",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cross_origin_302_unrestricted",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": true, "has_bearer_token": true, "status_code": 302}
+    },
+    {
+      "id": "H04-06",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cross_origin_308_unrestricted",
+      "expected_bit": 1,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": true, "has_bearer_token": true, "status_code": 308}
+    },
+    {
+      "id": "H04-07",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cve_witness_cross_origin_302",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 302}
+    },
+    {
+      "id": "H04-08",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cross_origin_301_blocked",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 301}
+    },
+    {
+      "id": "H04-09",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cross_origin_303_blocked",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 303}
+    },
+    {
+      "id": "H04-10",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "cross_origin_307_blocked",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": false, "has_bearer_token": true, "status_code": 307}
+    },
+    {
+      "id": "H04-11",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "no_bearer_direct_200",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": true, "unrestricted_auth": true, "has_bearer_token": false, "status_code": 200}
+    },
+    {
+      "id": "H04-12",
+      "bug_id": "H04",
+      "cve": "CVE-2026-3783",
+      "pillar": "auth",
+      "label": "no_bearer_unrestricted_302",
+      "expected_bit": 0,
+      "inputs": {"same_host_redirect": false, "unrestricted_auth": true, "has_bearer_token": false, "status_code": 302}
+    },
+    {
+      "id": "H05-01",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "single_set_with_pass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "alice:secret", "second_proxy_userpwd": null, "init_has_pass": true, "second_sets_pass": false, "second_is_null": false, "do_second_set": false}
+    },
+    {
+      "id": "H05-02",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "single_set_admin_pass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "admin:s3cr3t", "second_proxy_userpwd": null, "init_has_pass": true, "second_sets_pass": false, "second_is_null": true, "do_second_set": false}
+    },
+    {
+      "id": "H05-03",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "second_replaces_with_newpass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "alice:secret", "second_proxy_userpwd": "bob:newpass", "init_has_pass": true, "second_sets_pass": true, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-04",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "init_user_only_second_adds_pass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "alice", "second_proxy_userpwd": "bob:pw2", "init_has_pass": false, "second_sets_pass": true, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-05",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "init_empty_second_adds_pass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "", "second_proxy_userpwd": "carol:tok99", "init_has_pass": false, "second_sets_pass": true, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-06",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "second_colon_only_pass",
+      "expected_bit": 1,
+      "inputs": {"initial_proxy_userpwd": "alice:old", "second_proxy_userpwd": ":onlypass", "init_has_pass": true, "second_sets_pass": true, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-07",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "cve_witness_user_only_clears_pw",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "alice:secret", "second_proxy_userpwd": "bob", "init_has_pass": true, "second_sets_pass": false, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-08",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "second_guest_only_clears_pw",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "admin:topsec", "second_proxy_userpwd": "guest", "init_has_pass": true, "second_sets_pass": false, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-09",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "second_null_clears_pw",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "alice:secret", "second_proxy_userpwd": null, "init_has_pass": true, "second_sets_pass": false, "second_is_null": true, "do_second_set": true}
+    },
+    {
+      "id": "H05-10",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "second_empty_str_clears_pw",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "alice:secret", "second_proxy_userpwd": "", "init_has_pass": true, "second_sets_pass": false, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H05-11",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "single_set_user_only",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "alice", "second_proxy_userpwd": null, "init_has_pass": false, "second_sets_pass": false, "second_is_null": false, "do_second_set": false}
+    },
+    {
+      "id": "H05-12",
+      "bug_id": "H05",
+      "cve": "CVE-2026-9079",
+      "pillar": "auth",
+      "label": "both_sets_user_only",
+      "expected_bit": 0,
+      "inputs": {"initial_proxy_userpwd": "alice", "second_proxy_userpwd": "bob", "init_has_pass": false, "second_sets_pass": false, "second_is_null": false, "do_second_set": true}
+    },
+    {
+      "id": "H06-01",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_alice",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "alice:pass1", "creds_b": "alice:pass1"}
+    },
+    {
+      "id": "H06-02",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_bob",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "bob:secret", "creds_b": "bob:secret"}
+    },
+    {
+      "id": "H06-03",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_carol",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "carol:pw", "creds_b": "carol:pw"}
+    },
+    {
+      "id": "H06-04",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_dave",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "dave:1234", "creds_b": "dave:1234"}
+    },
+    {
+      "id": "H06-05",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_eve",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "eve:alpha", "creds_b": "eve:alpha"}
+    },
+    {
+      "id": "H06-06",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_same_creds_frank",
+      "expected_bit": 1,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": true, "creds_a": "frank:beta", "creds_b": "frank:beta"}
+    },
+    {
+      "id": "H06-07",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "cve_witness_origin_change_flush",
+      "expected_bit": 0,
+      "inputs": {"same_origin": false, "same_creds": true, "initial_digest_401": true, "creds_a": "alice:pass1", "creds_b": "alice:pass1"}
+    },
+    {
+      "id": "H06-08",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_password_change",
+      "expected_bit": 0,
+      "inputs": {"same_origin": true, "same_creds": false, "initial_digest_401": true, "creds_a": "alice:pass1", "creds_b": "alice:pass2"}
+    },
+    {
+      "id": "H06-09",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "same_origin_username_change",
+      "expected_bit": 0,
+      "inputs": {"same_origin": true, "same_creds": false, "initial_digest_401": true, "creds_a": "alice:pass1", "creds_b": "bob:pass1"}
+    },
+    {
+      "id": "H06-10",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "origin_and_creds_change",
+      "expected_bit": 0,
+      "inputs": {"same_origin": false, "same_creds": false, "initial_digest_401": true, "creds_a": "alice:pass1", "creds_b": "bob:pass2"}
+    },
+    {
+      "id": "H06-11",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "no_initial_digest_401_same",
+      "expected_bit": 0,
+      "inputs": {"same_origin": true, "same_creds": true, "initial_digest_401": false, "creds_a": "alice:pass1", "creds_b": "alice:pass1"}
+    },
+    {
+      "id": "H06-12",
+      "bug_id": "H06",
+      "cve": "CVE-2026-11856",
+      "pillar": "auth",
+      "label": "no_initial_digest_401_diff",
+      "expected_bit": 0,
+      "inputs": {"same_origin": false, "same_creds": true, "initial_digest_401": false, "creds_a": "alice:pass1", "creds_b": "alice:pass1"}
+    },
+    {
+      "id": "H07-01",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "plain_ascii_cookie",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "sid=abc123", "name_bytes": [115, 105, 100], "val_bytes": [97, 98, 99, 49, 50, 51], "has_secure_attr": false, "secure_origin": false}
+    },
+    {
+      "id": "H07-02",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "secure_cookie_on_https",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "token=xyz; Secure", "name_bytes": [116, 111, 107, 101, 110], "val_bytes": [120, 121, 122], "has_secure_attr": true, "secure_origin": true}
+    },
+    {
+      "id": "H07-03",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "leading_space_and_tab_trimmed",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "  \tlead=val", "name_bytes": [32, 32, 9, 108, 101, 97, 100], "val_bytes": [118, 97, 108], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-04",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "trailing_tab_and_space_allowed",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "trail\t =ok\t ", "name_bytes": [116, 114, 97, 105, 108, 9, 32], "val_bytes": [111, 107, 9, 32], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-05",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "empty_value_valid",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "empty=", "name_bytes": [101, 109, 112, 116, 121], "val_bytes": [], "has_secure_attr": false, "secure_origin": false}
+    },
+    {
+      "id": "H07-06",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "internal_space_in_val_secure",
+      "expected_bit": 1,
+      "inputs": {"cookie_header": "k=a b; Secure", "name_bytes": [107], "val_bytes": [97, 32, 98], "has_secure_attr": true, "secure_origin": true}
+    },
+    {
+      "id": "H07-07",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "cve_witness_embedded_tab_in_name",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "a\tb=1", "name_bytes": [97, 9, 98], "val_bytes": [49], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-08",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "embedded_tab_in_value",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "k=v\t2", "name_bytes": [107], "val_bytes": [118, 9, 50], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-09",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "bel_ctl_0x07_in_name",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "a\u0007b=1", "name_bytes": [97, 7, 98], "val_bytes": [49], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-10",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "del_ctl_0x7f_in_value",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "k=v\u007f", "name_bytes": [107], "val_bytes": [118, 127], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-11",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "vt_ctl_0x0b_in_value",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "k=v\u000b2", "name_bytes": [107], "val_bytes": [118, 11, 50], "has_secure_attr": false, "secure_origin": true}
+    },
+    {
+      "id": "H07-12",
+      "bug_id": "H07",
+      "cve": "CVE-2026-80255",
+      "pillar": "cookie_hsts",
+      "label": "secure_attr_on_http_origin",
+      "expected_bit": 0,
+      "inputs": {"cookie_header": "sec=1; Secure", "name_bytes": [115, 101, 99], "val_bytes": [49], "has_secure_attr": true, "secure_origin": false}
+    },
+    {
+      "id": "H08-01",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "cve_witness_sub_under_wildcard",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "sub.example.com", "child_expire": 2000000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-02",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "shorter_live_sub_under_wildcard",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 2000000000, "child_host": "api.example.com", "child_expire": 1950000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-03",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "deep_sub_under_wildcard",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "a.b.example.com", "child_expire": 2100000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-04",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "sub_under_non_wildcard_parent",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": false, "parent_expire": 1900000000, "child_host": "sub.example.com", "child_expire": 2000000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-05",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "same_host_longer_expiry",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "example.com", "child_expire": 2050000000, "now_ts": 1700000000, "child_is_subdomain": false, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-06",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "corp_sub_under_wildcard",
+      "expected_bit": 1,
+      "inputs": {"parent_host": "corp.test", "parent_subdomains": true, "parent_expire": 1850000000, "child_host": "auth.corp.test", "child_expire": 2020000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-07",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "expired_sub_under_wildcard",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "sub.example.com", "child_expire": 1600000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-08",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "boundary_eq_now_expired_sub",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "sub.example.com", "child_expire": 1700000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-09",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "expired_sub_non_wildcard",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": false, "parent_expire": 1900000000, "child_host": "api.example.com", "child_expire": 1500000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-10",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "both_parent_and_same_host_expired",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1600000000, "child_host": "example.com", "child_expire": 1650000000, "now_ts": 1700000000, "child_is_subdomain": false, "child_host_non_empty": true}
+    },
+    {
+      "id": "H08-11",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "empty_child_host_rejected",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": true, "parent_expire": 1900000000, "child_host": "", "child_expire": 2000000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": false}
+    },
+    {
+      "id": "H08-12",
+      "bug_id": "H08",
+      "cve": "CVE-2026-87862",
+      "pillar": "cookie_hsts",
+      "label": "dot_only_child_host_rejected",
+      "expected_bit": 0,
+      "inputs": {"parent_host": "example.com", "parent_subdomains": false, "parent_expire": 1900000000, "child_host": ".", "child_expire": 2000000000, "now_ts": 1700000000, "child_is_subdomain": true, "child_host_non_empty": false}
+    },
+    {
+      "id": "H09-01",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "https_same_host_443",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "https", "scheme_b": "https", "host_a": "example.com", "host_b": "example.com", "port_a": 443, "port_b": 443}
+    },
+    {
+      "id": "H09-02",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "ftps_same_host_990",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "ftps", "scheme_b": "ftps", "host_a": "example.com", "host_b": "example.com", "port_a": 990, "port_b": 990}
+    },
+    {
+      "id": "H09-03",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "imaps_same_host_993",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "imaps", "scheme_b": "imaps", "host_a": "mail.example.com", "host_b": "mail.example.com", "port_a": 993, "port_b": 993}
+    },
+    {
+      "id": "H09-04",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "smtps_same_host_465",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "smtps", "scheme_b": "smtps", "host_a": "smtp.example.com", "host_b": "smtp.example.com", "port_a": 465, "port_b": 465}
+    },
+    {
+      "id": "H09-05",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "https_alt_port_8443",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "https", "scheme_b": "https", "host_a": "api.example.org", "host_b": "api.example.org", "port_a": 8443, "port_b": 8443}
+    },
+    {
+      "id": "H09-06",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "pop3s_same_host_995",
+      "expected_bit": 1,
+      "inputs": {"scheme_a": "pop3s", "scheme_b": "pop3s", "host_a": "pop.example.net", "host_b": "pop.example.net", "port_a": 995, "port_b": 995}
+    },
+    {
+      "id": "H09-07",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "cve_witness_https_vs_ftps_443",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "https", "scheme_b": "ftps", "host_a": "example.com", "host_b": "example.com", "port_a": 443, "port_b": 443}
+    },
+    {
+      "id": "H09-08",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "imaps_vs_smtps_same_host_993",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "imaps", "scheme_b": "smtps", "host_a": "mail.example.com", "host_b": "mail.example.com", "port_a": 993, "port_b": 993}
+    },
+    {
+      "id": "H09-09",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "https_vs_imaps_same_host_443",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "https", "scheme_b": "imaps", "host_a": "shared.example.com", "host_b": "shared.example.com", "port_a": 443, "port_b": 443}
+    },
+    {
+      "id": "H09-10",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "ftps_vs_pop3s_same_host_990",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "ftps", "scheme_b": "pop3s", "host_a": "edge.example.com", "host_b": "edge.example.com", "port_a": 990, "port_b": 990}
+    },
+    {
+      "id": "H09-11",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "https_different_hosts",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "https", "scheme_b": "https", "host_a": "a.example.com", "host_b": "b.example.com", "port_a": 443, "port_b": 443}
+    },
+    {
+      "id": "H09-12",
+      "bug_id": "H09",
+      "cve": "CVE-2026-111950",
+      "pillar": "tls",
+      "label": "https_different_ports",
+      "expected_bit": 0,
+      "inputs": {"scheme_a": "https", "scheme_b": "https", "host_a": "example.com", "host_b": "example.com", "port_a": 443, "port_b": 8443}
+    },
+    {
+      "id": "H10-01",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "no_cert_all_checks_off",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": false, "verifypeer": false, "verifyhost": false, "has_pinned_key": false, "cert_matches_host": false, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-02",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_host_and_pin_match",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": true, "verifypeer": true, "verifyhost": true, "has_pinned_key": true, "cert_matches_host": true, "cert_matches_pin": true}
+    },
+    {
+      "id": "H10-03",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_verify_off_pin_match",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": true, "verifypeer": false, "verifyhost": false, "has_pinned_key": true, "cert_matches_host": false, "cert_matches_pin": true}
+    },
+    {
+      "id": "H10-04",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_host_match_no_pin",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": true, "verifypeer": true, "verifyhost": true, "has_pinned_key": false, "cert_matches_host": true, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-05",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_verifyhost_off_pin_match",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": true, "verifypeer": true, "verifyhost": false, "has_pinned_key": true, "cert_matches_host": false, "cert_matches_pin": true}
+    },
+    {
+      "id": "H10-06",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_all_checks_off",
+      "expected_bit": 1,
+      "inputs": {"has_peer_cert": true, "verifypeer": false, "verifyhost": false, "has_pinned_key": false, "cert_matches_host": false, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-07",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cve_witness_no_cert_with_pin",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": false, "verifypeer": false, "verifyhost": false, "has_pinned_key": true, "cert_matches_host": false, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-08",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "no_cert_with_pin_match_ignored",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": false, "verifypeer": false, "verifyhost": false, "has_pinned_key": true, "cert_matches_host": true, "cert_matches_pin": true}
+    },
+    {
+      "id": "H10-09",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "no_cert_verifypeer_on",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": false, "verifypeer": true, "verifyhost": false, "has_pinned_key": false, "cert_matches_host": false, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-10",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "no_cert_verifyhost_on",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": false, "verifypeer": false, "verifyhost": true, "has_pinned_key": false, "cert_matches_host": false, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-11",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_present_pin_mismatch",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": true, "verifypeer": true, "verifyhost": true, "has_pinned_key": true, "cert_matches_host": true, "cert_matches_pin": false}
+    },
+    {
+      "id": "H10-12",
+      "bug_id": "H10",
+      "cve": "CVE-2026-80230",
+      "pillar": "tls",
+      "label": "cert_present_host_mismatch",
+      "expected_bit": 0,
+      "inputs": {"has_peer_cert": true, "verifypeer": true, "verifyhost": true, "has_pinned_key": false, "cert_matches_host": false, "cert_matches_pin": true}
+    },
+    {
+      "id": "H11-01",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_needle_ssl_conn_none",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": true, "conn_is_ssl": true, "ssl_reuse_allowed": false, "same_family": false, "ssl_cfg_match": false, "use_ssl": 0}
+    },
+    {
+      "id": "H11-02",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_needle_ssl_conn_all",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": true, "conn_is_ssl": true, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 3}
+    },
+    {
+      "id": "H11-03",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "starttls_reuse_ssl_conn_all",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": true, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 3}
+    },
+    {
+      "id": "H11-04",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "starttls_reuse_ssl_conn_control",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": true, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 2}
+    },
+    {
+      "id": "H11-05",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "clear_needle_clear_conn_none",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": false, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 0}
+    },
+    {
+      "id": "H11-06",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "clear_needle_clear_conn_try",
+      "expected_bit": 1,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": false, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 1}
+    },
+    {
+      "id": "H11-07",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "cve_witness_clear_conn_usessl_all",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": false, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 3}
+    },
+    {
+      "id": "H11-08",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "clear_conn_usessl_control_blocked",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": false, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 2}
+    },
+    {
+      "id": "H11-09",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_needle_clear_conn_blocked",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": true, "conn_is_ssl": false, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": true, "use_ssl": 0}
+    },
+    {
+      "id": "H11-10",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_conn_reuse_disallowed",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": true, "ssl_reuse_allowed": false, "same_family": true, "ssl_cfg_match": true, "use_ssl": 2}
+    },
+    {
+      "id": "H11-11",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_conn_different_family",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": true, "ssl_reuse_allowed": true, "same_family": false, "ssl_cfg_match": true, "use_ssl": 2}
+    },
+    {
+      "id": "H11-12",
+      "bug_id": "H11",
+      "cve": "CVE-2026-4873",
+      "pillar": "tls",
+      "label": "ssl_conn_cfg_mismatch",
+      "expected_bit": 0,
+      "inputs": {"needle_proto_ssl": false, "conn_is_ssl": true, "ssl_reuse_allowed": true, "same_family": true, "ssl_cfg_match": false, "use_ssl": 2}
+    },
+    {
+      "id": "H12-01",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "known_64_inbox_no_crlf",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": true, "infilesize": 64, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-02",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "crlf_0_safe_no_lineconv",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": true, "has_mailbox": true, "infilesize_known": true, "infilesize": 0, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-03",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "known_128_sent_no_crlf",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": true, "infilesize": 128, "mailbox": "Sent"}
+    },
+    {
+      "id": "H12-04",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "known_1024_archive_no_crlf",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": true, "infilesize": 1024, "mailbox": "Archive"}
+    },
+    {
+      "id": "H12-05",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "known_17_drafts_no_crlf",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": true, "infilesize": 17, "mailbox": "Drafts"}
+    },
+    {
+      "id": "H12-06",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "known_4096_sub_no_crlf",
+      "expected_bit": 1,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": true, "infilesize": 4096, "mailbox": "INBOX/Sub"}
+    },
+    {
+      "id": "H12-07",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "cve_witness_crlf_64_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": true, "has_mailbox": true, "infilesize_known": true, "infilesize": 64, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-08",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "crlf_1_byte_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": true, "has_mailbox": true, "infilesize_known": true, "infilesize": 1, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-09",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "crlf_512_sent_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": true, "has_mailbox": true, "infilesize_known": true, "infilesize": 512, "mailbox": "Sent"}
+    },
+    {
+      "id": "H12-10",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "crlf_unknown_size_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": true, "has_mailbox": true, "infilesize_known": false, "infilesize": 0, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-11",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "no_crlf_unknown_size_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": false, "has_mailbox": true, "infilesize_known": false, "infilesize": 0, "mailbox": "INBOX"}
+    },
+    {
+      "id": "H12-12",
+      "bug_id": "H12",
+      "cve": "CVE-2026-87864",
+      "pillar": "imap",
+      "label": "missing_mailbox_rejected",
+      "expected_bit": 0,
+      "inputs": {"enable_crlf": false, "has_mailbox": false, "infilesize_known": true, "infilesize": 64, "mailbox": ""}
+    }
+  ]
+}

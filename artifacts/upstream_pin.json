@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "upstream_repo": "https://github.com/curl/curl",
+  "upstream_url": "https://curl.se",
+  "upstream_tag": "curl-8_24_0",
+  "upstream_version": "8.24.0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "release_date": "2026-12-09",
+  "license": "curl (MIT/X-derivative; COPYING)",
+  "tarball": {
+    "filename": "curl-8.24.0.tar.xz",
+    "url": "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.xz",
+    "bytes": 3043492,
+    "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+  },
+  "objcache_tag": "fc2186817a39",
+  "excluded_external_backend_mirages": [
+    "CVE-2026-92392 (libnghttp2)",
+    "CVE-2026-8925 (libgsasl)",
+    "CVE-2026-8924 (libpsl)",
+    "wolfSSL/GnuTLS/SecTrust/Schannel/GSSAPI/LDAP/SSH backends"
+  ],
+  "pinned_files_count": 18,
+  "pinned_files": {
+    "COPYING": {
+      "sha256_lf": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+      "bytes": 1088,
+      "role": "license_or_header"
+    },
+    "include/curl/curl.h": {
+      "sha256_lf": "7aa151db3841d4baaff20138b6f7340fddd156e435e564d1e05ea5477c3c95a9",
+      "bytes": 136707,
+      "role": "license_or_header"
+    },
+    "lib/urldata.h": {
+      "sha256_lf": "ef4fc54c079b0626c2e13c42a2999f410b9a092e75ebcf94ea4552ffcb061eed",
+      "bytes": 51948,
+      "role": "license_or_header"
+    },
+    "lib/setopt.c": {
+      "sha256_lf": "9914c4d8edb40c2090b10247154edee87ffefd7db8861137704815e4134e8c01",
+      "bytes": 87273,
+      "role": "core_c11"
+    },
+    "lib/easy.c": {
+      "sha256_lf": "4e38d79c31fb079776ce6fd210ad907c4f7cb9a6091840e3bf268bd19ff32503",
+      "bytes": 42402,
+      "role": "core_c11"
+    },
+    "lib/transfer.c": {
+      "sha256_lf": "0170a9767467e5368fbc3fb3e5a04c6b7e5a2c376039c9f0f96de68380f19dfe",
+      "bytes": 28700,
+      "role": "core_c11"
+    },
+    "lib/mime.c": {
+      "sha256_lf": "d839b89b520715f98716079caafe9c8940619bcea6c46f1a667bebafce0f4b6c",
+      "bytes": 65804,
+      "role": "core_c11"
+    },
+    "lib/http.c": {
+      "sha256_lf": "75db5b8be11640c69d312171e9a2a836cd54365caed09263e00d63d6143dd2eb",
+      "bytes": 154895,
+      "role": "core_c11"
+    },
+    "lib/http_digest.c": {
+      "sha256_lf": "3d08206dcebe6bcd3798adf278ac888e6c7e7830223952b9870d4b2632f3ab94",
+      "bytes": 5527,
+      "role": "core_c11"
+    },
+    "lib/cookie.c": {
+      "sha256_lf": "23430e1a31796dcede72cec3997b133ce0c0294ee96fb11401b0ae04b94b918d",
+      "bytes": 55356,
+      "role": "core_c11"
+    },
+    "lib/hsts.c": {
+      "sha256_lf": "0771e4d4ca896ad5035f50e64a9be87ce3ef3af428662ef3086605d67bd71409",
+      "bytes": 19236,
+      "role": "core_c11"
+    },
+    "lib/vtls/vtls_scache.c": {
+      "sha256_lf": "d05555319e7ad9aab436e22d12c3347de173ffce5e666005b24c47ca854b8077",
+      "bytes": 41736,
+      "role": "core_c11"
+    },
+    "lib/vtls/openssl.c": {
+      "sha256_lf": "e84ad0ffe45bacb2767f6fafc0d1ca676bb228b80a4afcbfc2b1bc1c83cf42aa",
+      "bytes": 173499,
+      "role": "core_c11"
+    },
+    "lib/url.c": {
+      "sha256_lf": "3792174efd28d5a9870357e7027380085336bb4669c6b1f2042c75110eb1d4d8",
+      "bytes": 82108,
+      "role": "core_c11"
+    },
+    "lib/imap.c": {
+      "sha256_lf": "724f1ffe4f4b047fddcd39acd2e0016cd117bca82190236171f3601506337b68",
+      "bytes": 69067,
+      "role": "core_c11"
+    },
+    "lib/sendf.c": {
+      "sha256_lf": "d17f5bb5f6175de84245e2e85f3bae398c8ade1e3c6ba791c93f69b5b674b8c6",
+      "bytes": 41354,
+      "role": "core_c11"
+    },
+    "lib/ws.c": {
+      "sha256_lf": "b69ccec4ceef1afb2b4526e8c2ab3bb14cdd66111e9a2ac68e9897af0221d702",
+      "bytes": 71747,
+      "role": "harbor_seed"
+    },
+    "lib/pingpong.c": {
+      "sha256_lf": "d00b74f137bb4b31ffe3a58d39c19292f7a2459ddf3d164d3674f5029770a4ef",
+      "bytes": 12634,
+      "role": "harbor_seed"
+    }
+  }
+}

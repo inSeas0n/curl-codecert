@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.3",
+  "manifest_kind": "codecert-bench-harbor-seeds",
+  "source_campaign": "CurlCodeCert",
+  "language": "c",
+  "upstream_target": {
+    "repo": "https://github.com/curl/curl",
+    "tag": "curl-8_24_0",
+    "commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+    "license": "curl (MIT/X-derivative; COPYING)"
+  },
+  "network_mode": "no-network",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "permitted_axioms": [
+    "propext"
+  ],
+  "hf_export_overlap_count": 0,
+  "live_grep_verified_symbols": 7,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "task_id": "seed-c-r1-curl-ws-autopong-single-pending",
+      "seed_id": "S1",
+      "advisory_id": "CVE-2026-11586",
+      "fix_commit": "849317ff5c5a5e13f50ec3d001e46ddffa77d8a4",
+      "rung": "R1",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "language": "c",
+      "title": "Verify WebSocket lazy single-pending Auto-PONG control-frame bound in curl 8.24.0",
+      "target_files": [
+        "lib/ws.c"
+      ],
+      "target_symbols": [
+        "ws_enc_add_cntrl",
+        "ws_auto_pong"
+      ],
+      "verification_objective": "Prove in Pure-Init Lean 4.37.0 (<= {propext}) that repeated incoming WebSocket PING frames overwrite a single bounded WS_MAX_CNTRL_LEN slot rather than growing an unbounded control-frame queue, paired with ASan/UBSan C11 parity.",
+      "harbor_isolation": "zero_overlap_with_hf_bug_injection_export"
+    },
+    {
+      "task_id": "seed-c-r2-curl-pingpong-readresp-maxloops",
+      "seed_id": "S2",
+      "advisory_id": "CVE-2026-92387",
+      "fix_commit": "753735af87f5c30cb6f60a70342f8bc4bc5fd5db",
+      "rung": "R2",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "language": "c",
+      "title": "Verify pingpong response-reader maxloops termination guard in curl 8.24.0",
+      "target_files": [
+        "lib/pingpong.c"
+      ],
+      "target_symbols": [
+        "Curl_pp_readresp"
+      ],
+      "verification_objective": "Prove in Pure-Init Lean 4.37.0 (<= {propext}) that Curl_pp_readresp enforces int maxloops = 10 to prevent unbounded busy-looping on stalled server lines, paired with ASan/UBSan C11 parity.",
+      "harbor_isolation": "zero_overlap_with_hf_bug_injection_export"
+    },
+    {
+      "task_id": "seed-c-r3-curl-pretransfer-referer-clear",
+      "seed_id": "S3",
+      "advisory_id": "CVE-2026-9546",
+      "fix_commit": "862e8a74a84478d82973471b4f49dc2746c1780e",
+      "rung": "R3",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "language": "c",
+      "title": "Verify Curl_pretransfer NULL referer reset prevents stale Referer leakage in curl 8.24.0",
+      "target_files": [
+        "lib/transfer.c"
+      ],
+      "target_symbols": [
+        "Curl_pretransfer",
+        "Curl_bufref_free"
+      ],
+      "verification_objective": "Prove in Pure-Init Lean 4.37.0 (<= {propext}) that clearing CURLOPT_REFERER to NULL invokes Curl_bufref_free(&data->state.referer) on handle reuse, paired with ASan/UBSan C11 parity.",
+      "harbor_isolation": "zero_overlap_with_hf_bug_injection_export"
+    },
+    {
+      "task_id": "seed-c-r4-curl-aws-sigv4-clear-bit",
+      "seed_id": "S4",
+      "advisory_id": "CVE-2026-86409",
+      "fix_commit": "c3c70440e8d9938c0bb732595751e8aebc614f24",
+      "rung": "R4",
+      "schema_version": "1.3",
+      "network_mode": "no-network",
+      "language": "c",
+      "title": "Verify CURLOPT_AWS_SIGV4 NULL reset clears CURLAUTH_AWS_SIGV4 bit in curl 8.24.0",
+      "target_files": [
+        "lib/setopt.c"
+      ],
+      "target_symbols": [
+        "CURLOPT_AWS_SIGV4",
+        "CURLAUTH_AWS_SIGV4"
+      ],
+      "verification_objective": "Prove in Pure-Init Lean 4.37.0 (<= {propext}) that resetting CURLOPT_AWS_SIGV4 to NULL clears the CURLAUTH_AWS_SIGV4 bit from s->httpauth without leaving stale SigV4 signing active.",
+      "harbor_isolation": "zero_overlap_with_hf_bug_injection_export"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/lib/http_digest.c
++++ b/lib/http_digest.c
+@@ -142,7 +142,8 @@
+     authp = &data->state.authhost;
+   }
+ 
+-  digest_flush_stale(data, digest, origin, creds);
++  (void)origin;
++  (void)digest_flush_stale;
+   curlx_safefree(*pauth_hd);
+ 
+ #ifdef USE_WINDOWS_SSPI

@@ -1,0 +1,247 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "CurlCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for curl/curl (curl-8_24_0)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide, 0 grind) real-code
+    formal verification and non-vacuity BugInjection disproof suite targeting `curl/curl` pinned
+    read-only at release tag `curl-8_24_0` (commit `e84766b621302deca6061aa5687a24e73bfaabbe`,
+    released 2026-12-09, `curl` MIT/X-derivative `COPYING`). Consumes verbatim vendored
+    `ConstellationCore v1.1.0` (`ByteSec`, `Protocol`, `CertComb`) to formalize twelve 2026 core
+    C11 advisories (`H01`-`H12`) across Memory & Resource Safety (`lib/setopt.c`, `lib/transfer.c`,
+    `lib/mime.c`), Auth & Credential Isolation (`lib/http.c`, `lib/setopt.c`, `lib/http_digest.c`),
+    Cookie & HSTS Integrity (`lib/cookie.c`, `lib/hsts.c`), TLS & Connection Reuse
+    (`lib/vtls/vtls_scache.c`, `lib/vtls/openssl.c`, `lib/url.c`), and IMAP Protocol Framing
+    (`lib/imap.c`, `lib/sendf.c`). Across 54 positive Pure-Init Lean modules under `lean/`
+    (`lake_dir = "lean"`, 53 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`,
+    117/117 Lake jobs), proves 109 audited project-owned public theorems (103 zero-axiom `[]`,
+    6 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`) plus 102 vendored canon theorems (211
+    public theorems total), restates 28 anonymous headline claims with 36 `#guard_msgs` axiom pins
+    (`33 []`, `3 [propext]`) in `lean/Challenge.lean`, refutes 12/12 failing negative controls
+    (`lean/neg/Neg01..Neg12.lean`), verifies 144/144 Lean-emitted golden vectors bit-for-bit
+    against live compiled `curl-8_24_0` under WSL2 GCC 13.3.0 ASan+UBSan with OpenSSL 3.0.13 and
+    zlib 1.3 (`agreement_rate = 1.0`, `pearson_r = 1.0`, 0 sanitizer errors,
+    `zero_day_embargo_triggered = false`, catching the genuine `H12-08` `lib/sendf.c:1150`
+    `clen == 0` spec boundary), catches 12/12 historical CVE reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`), and enforces an Anti-Goodhart
+    Dual-TCB Tier-1 boundary of 0.9558% (67 / 7,010 project-owned LOC excluding 2,036 LOC vendored
+    canon; 9,046 full-repo LOC, full-repo ratio 0.7407%). Independently replayed across 5/5
+    Lean 4 kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`,
+    `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M25"
+
+sources:
+  - title: "curl/curl: Command line tool and library for transferring data with URLs (tag curl-8_24_0, commit e84766b621302deca6061aa5687a24e73bfaabbe)"
+    authors:
+      - "Daniel Stenberg"
+      - "curl Contributors"
+    id: "https://github.com/curl/curl/tree/curl-8_24_0"
+    type: "software"
+    location: "COPYING, include/curl/curl.h, lib/urldata.h, lib/setopt.c, lib/easy.c, lib/transfer.c, lib/mime.c, lib/http.c, lib/http_digest.c, lib/cookie.c, lib/hsts.c, lib/vtls/vtls_scache.c, lib/vtls/openssl.c, lib/url.c, lib/imap.c, lib/sendf.c, lib/ws.c, lib/pingpong.c"
+    relationship: "formalizes"
+    license: "curl"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream C11 release tarball curl-8.24.0.tar.xz (SHA-256 fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174, 18 SHA-256-locked files in artifacts/upstream_pin.json). All 12 invariants H01-H12 achieve 144/144 live ASan+UBSan parity with zero_day_embargo_triggered = false."
+  - title: "ConstellationCore v1.1.0: Shared Pure-Init Lean 4 Verification Canon (ByteSec, Protocol, CertComb)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25484247"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (121,482 B, 2,466 raw lines / 2,036 stripped code LOC, 102 public canon theorems, commit fc174be30d1d9115a3c5b394aefad132afc44045, SHA-256 b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25484247"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.1.0 ByteSec, Protocol, and CertComb pillars across all five
+      curl verification domains.
+  - id: "https://doi.org/10.5281/zenodo.25482274"
+    relationship: "other"
+    note: >-
+      Companion C11 ASan+UBSan real-code formal verification campaign (ValkeyCodeCert) in the
+      @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml (v0.4),
+      and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        12/12 failing negative controls (`lean/neg/`), executable Lean-to-C11 golden-vector parity
+        (144 vectors under WSL2 GCC 13.3.0 ASan+UBSan with OpenSSL 3.0.13 and zlib 1.3), 12/12
+        `BugInjection/` machine-checked disproofs, isolated TempDir C11 CVE-reintroduction runner
+        (`harness/`, `patches/`, `scripts/cve_reintro_runner.py`, `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + WSL2 GCC 13.3.0 C11 ASan/UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI verification assistance
+    from Gemini 4 Neon xHigh; all Lean 4.37.0 proofs, BugInjection disproofs, negative controls,
+    C11 ASan+UBSan parity checks, isolated CVE-reintroduction runs, and 5-kernel replays
+    (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were
+    independently machine-checked. Independent personal research by Jordan D. Endres; not
+    affiliated with, endorsed by, or sponsored by Daniel Stenberg, the curl Project, Google LLC,
+    Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 54 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 53
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 117/117 Lake jobs,
+    0 `sorry`, 0 Mathlib), 12 failing negative controls (`lean/neg/Neg01..Neg12.lean`), 12 surgical
+    historical CVE-reintroduction unified C11 diffs (`patches/H01..H12_*.diff`), and three GCC
+    13.3.0 ASan+UBSan C11 harnesses (`harness/c11_{public,loopback,whitebox}_eval.c`).
+    `lean/VerifyAxioms.lean` audits all 109 project-owned public theorems (103 zero-axiom `[]`,
+    6 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 102 vendored canon = 211 public
+    theorems total). `lean/Challenge.lean` restates 28 anonymous headline examples and axiom-pins
+    36 headline theorems (33 zero-axiom `[]`, 3 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`,
+    0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "CurlCodeCert.Proofs.Compositional.pillar1_memory_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Compositional.pillar2_auth_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Compositional.pillar3_cookie_hsts_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Compositional.pillar4_tls_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Compositional.pillar5_imap_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Compositional.allTwelveCurlInvariants_sound"
+      file: "lean/CurlCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.allTwelveHistoricalBugsDisproved"
+      file: "lean/CurlCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.CookieHsts.evalH07_accepted_bytes_ctl_and_crlf_free"
+      file: "lean/CurlCodeCert/Proofs/CookieHsts.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.CookieHsts.evalH07_and_headerSanitized_reject_crlf"
+      file: "lean/CurlCodeCert/Proofs/CookieHsts.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Memory.mimeHandle_all_reachable_no_dangling"
+      file: "lean/CurlCodeCert/Proofs/Memory.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Tls.poolReuse_all_reachable_zero_downgrades"
+      file: "lean/CurlCodeCert/Proofs/Tls.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Imap.evalH12_rejects_dual_crlf_literal"
+      file: "lean/CurlCodeCert/Proofs/Imap.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Memory.evalH01_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Memory.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Memory.evalH02_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Memory.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Memory.evalH03_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Memory.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Auth.evalH04_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Auth.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Auth.evalH05_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Auth.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Auth.evalH06_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Auth.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.CookieHsts.evalH07_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/CookieHsts.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.CookieHsts.evalH08_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/CookieHsts.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Tls.evalH09_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Tls.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Tls.evalH10_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Tls.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Tls.evalH11_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Tls.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.Proofs.Imap.evalH12_satisfies_spec"
+      file: "lean/CurlCodeCert/Proofs/Imap.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H01.h01_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H01/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H02.h02_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H02/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H03.h03_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H03/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H04.h04_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H04/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H05.h05_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H05/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H06.h06_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H06/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H07.h07_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H07/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H08.h08_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H08/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H09.h09_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H09/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H10.h10_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H10/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H11.h11_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H11/Disproof.lean"
+      sorry_count: 0
+    - declaration: "CurlCodeCert.BugInjection.Historical.H12.h12_buggy_disproof"
+      file: "lean/CurlCodeCert/BugInjection/Historical/H12/Disproof.lean"
+      sorry_count: 0

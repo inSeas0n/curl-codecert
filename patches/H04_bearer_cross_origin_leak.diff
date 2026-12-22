@@ -1,0 +1,47 @@
+--- a/lib/http.c
++++ b/lib/http.c
+@@ -299,13 +299,13 @@
+ static CURLcode http_output_bearer(struct Curl_easy *data)
+ {
+   curlx_free(data->req.hd_auth);
+-  if(!Curl_creds_has_oauth_bearer(data->state.creds)) {
++  if(!CURL_EASY_STR(data, STRING_BEARER)) {
+     DEBUGASSERT(0); /* we should not have come here */
+     return CURLE_FAILED_INIT;
+   }
+   data->req.hd_auth =
+     curl_maprintf("Authorization: Bearer %s\r\n",
+-                  Curl_creds_oauth_bearer(data->state.creds));
++                  CURL_EASY_STR(data, STRING_BEARER));
+ 
+   if(!data->req.hd_auth)
+     return CURLE_OUT_OF_MEMORY;
+@@ -683,7 +683,7 @@
+ 
+ #ifndef CURL_DISABLE_BEARER_AUTH
+   case CURLAUTH_BEARER:
+-    if(!proxy && Curl_creds_has_oauth_bearer(creds) &&
++    if(!proxy && CURL_EASY_STR(data, STRING_BEARER) &&
+        !Curl_checkheaders(data, hd_name, hd_len)) {
+       *pauth_used = "Bearer";
+       result = http_output_bearer(data);
+@@ -739,7 +739,8 @@
+ #ifndef CURL_DISABLE_HTTPSIG
+     !(authhost->want & CURLAUTH_HTTPSIG) &&
+ #endif
+-    !data->state.creds) {
++    !data->state.creds &&
++    !CURL_EASY_STR(data, STRING_BEARER)) {
+     /* no authentication with no user or password */
+     authhost->done = TRUE;
+     authproxy->done = TRUE;
+@@ -796,7 +797,8 @@
+   /* Either we have credentials for the origin we talk to or
+      performing authentication is allowed here */
+   if(!is_connect &&
+-     (data->state.creds || Curl_auth_allowed_to_host(data))) {
++     (data->state.creds || Curl_auth_allowed_to_host(data) ||
++      CURL_EASY_STR(data, STRING_BEARER))) {
+     result = output_auth_headers(data, conn, authhost,
+                                  method, path_and_query,
+                                  FALSE, data->state.creds,

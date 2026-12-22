@@ -1,0 +1,15 @@
+/third_party/
+/.lake/
+/lean/.lake/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.o
+*.a
+*.so
+*.exe
+harness/bin/
+tmp/
+out/

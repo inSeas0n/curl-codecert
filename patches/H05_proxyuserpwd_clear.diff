@@ -1,0 +1,11 @@
+--- a/lib/setopt.c
++++ b/lib/setopt.c
+@@ -1639,8 +1639,6 @@
+     /* URL decode the components */
+     if(!result) {
+       char *str = NULL;
+-      CURL_EASY_STR_CLEAR(data, STRING_PROXYUSERNAME);
+-      CURL_EASY_STR_CLEAR(data, STRING_PROXYPASSWORD);
+       if(u) {
+         result = Curl_urldecode(u, 0, &str, NULL, REJECT_ZERO);
+         if(!result)

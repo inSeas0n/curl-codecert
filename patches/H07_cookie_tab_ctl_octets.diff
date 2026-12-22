@@ -1,0 +1,59 @@
+--- a/lib/cookie.c
++++ b/lib/cookie.c
+@@ -606,8 +606,6 @@
+     struct Curl_str name;
+     struct Curl_str val;
+     bool sep = FALSE;
+-    bool bad_octets = FALSE;
+-    bool got_tab = FALSE;
+     const char *namestart, *nameend;
+ 
+     /* skip leading blanks */
+@@ -618,27 +616,14 @@
+     nameend = ptr;
+     while(*ptr && (*ptr != '=') && (*ptr != ';') && !ISNEWLINE(*ptr)) {
+       unsigned char c = (unsigned char)*ptr++;
+-      if(c == 0x09)
+-        got_tab = TRUE;
+-      else if((c < 0x20) || (c == 0x7f))
+-        bad_octets = TRUE;
+-      else if(got_tab && !ISBLANK(c))
+-        /* tabs are ok last, but not within the name */
+-        bad_octets = TRUE;
+       if(!ISBLANK(c))
+         nameend = ptr;
+     }
+ 
+-    if(bad_octets) {
+-      infof(data, "invalid octets in name, cookie dropped");
+-      return CURLE_OK;
+-    }
+-
+     curlx_str_assign(&name, namestart, nameend - namestart);
+ 
+     if(*ptr == '=') {
+       const char *valstart, *valend;
+-      got_tab = FALSE;
+       ptr++;
+       sep = TRUE;
+       while(ISBLANK(*ptr))
+@@ -647,19 +632,8 @@
+       valend = ptr;
+       while(*ptr && (*ptr != ';') && !ISNEWLINE(*ptr)) {
+         unsigned char c = (unsigned char)*ptr++;
+-        if(c == 0x09)
+-          got_tab = TRUE;
+-        else if((c < 0x20) || (c == 0x7f))
+-          bad_octets = TRUE;
+-        else if(got_tab && !ISBLANK(c))
+-          /* tabs are ok last, but not within the value */
+-          bad_octets = TRUE;
+         if(!ISBLANK(c))
+           valend = ptr;
+-      }
+-      if(bad_octets) {
+-        infof(data, "invalid octets in value, cookie dropped");
+-        return CURLE_OK;
+       }
+       curlx_str_assign(&val, valstart, (size_t)(valend - valstart));
+     }

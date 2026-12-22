@@ -1,0 +1,11 @@
+--- a/lib/hsts.c
++++ b/lib/hsts.c
+@@ -493,7 +493,7 @@
+ 
+   if(hostlen) {
+     /* only add it if not already present */
+-    e = hsts_check(h, host, hostlen, FALSE);
++    e = hsts_check(h, host, hostlen, TRUE);
+     if(!e)
+       result = hsts_create(h, host, hostlen, subdomain, expires);
+     /* 'host' is not necessarily null-terminated */
