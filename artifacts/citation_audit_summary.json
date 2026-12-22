@@ -1,10 +1,15 @@
 {
   "schema_version": "curl-citation-audit-summary-v1",
   "target_document": "docs/REPORT.md",
+  "ok": true,
   "total_references": 8,
   "reference_status_counts": {
     "CORRECT": 8
   },
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
   "fabricated_or_major_inconsistency_count": 0,
   "fulltext_pdfs_verified": 4,
   "claim_verdict_counts": {

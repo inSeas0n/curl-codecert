@@ -1,0 +1,127 @@
+{
+  "schema": "curl_codecert_live_audit/v1",
+  "ok": true,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "auto_embargo_latched": false,
+  "zero_day_embargo_triggered": false,
+  "unpatched_live_vulns": 0,
+  "unpatched_defects_found": 0,
+  "upstream_repo": "https://github.com/curl/curl",
+  "upstream_tag": "curl-8_24_0",
+  "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+  "upstream_head_matches_pin": true,
+  "pin_mismatches": [],
+  "security_policy_honored": true,
+  "audited_core_files": [
+    "lib/setopt.c",
+    "lib/easy.c",
+    "lib/transfer.c",
+    "lib/mime.c",
+    "lib/http.c",
+    "lib/http_digest.c",
+    "lib/cookie.c",
+    "lib/hsts.c",
+    "lib/vtls/vtls_scache.c",
+    "lib/vtls/openssl.c",
+    "lib/url.c",
+    "lib/imap.c",
+    "lib/sendf.c"
+  ],
+  "companion_pinned_files": [
+    "COPYING",
+    "include/curl/curl.h",
+    "lib/urldata.h",
+    "lib/ws.c",
+    "lib/pingpong.c"
+  ],
+  "excluded_external_backend_mirages": [
+    "CVE-2026-92392 (libnghttp2)",
+    "CVE-2026-8925 (libgsasl)",
+    "CVE-2026-8924 (libpsl)",
+    "wolfSSL/GnuTLS/SecTrust/Schannel/GSSAPI/LDAP/SSH backends"
+  ],
+  "offline_only": true,
+  "live_network_probes": 0,
+  "c11_parity_vectors_matched": 144,
+  "c11_parity_vectors_total": 144,
+  "c11_pearson_r": 1.0,
+  "asan_ubsan_errors": 0,
+  "cve_reintro_passed_cases": 12,
+  "historical_guards_checked": 12,
+  "historical_guards_present": 12,
+  "guard_results": [
+    {
+      "id": "H01",
+      "advisory_id": "CVE-2026-125700",
+      "target_file": "lib/setopt.c",
+      "guard_present": true
+    },
+    {
+      "id": "H02",
+      "advisory_id": "CVE-2026-111954",
+      "target_file": "lib/transfer.c",
+      "guard_present": true
+    },
+    {
+      "id": "H03",
+      "advisory_id": "CVE-2026-92391",
+      "target_file": "lib/mime.c",
+      "guard_present": true
+    },
+    {
+      "id": "H04",
+      "advisory_id": "CVE-2026-3783",
+      "target_file": "lib/http.c",
+      "guard_present": true
+    },
+    {
+      "id": "H05",
+      "advisory_id": "CVE-2026-9079",
+      "target_file": "lib/setopt.c",
+      "guard_present": true
+    },
+    {
+      "id": "H06",
+      "advisory_id": "CVE-2026-11856",
+      "target_file": "lib/http_digest.c",
+      "guard_present": true
+    },
+    {
+      "id": "H07",
+      "advisory_id": "CVE-2026-80255",
+      "target_file": "lib/cookie.c",
+      "guard_present": true
+    },
+    {
+      "id": "H08",
+      "advisory_id": "CVE-2026-87862",
+      "target_file": "lib/hsts.c",
+      "guard_present": true
+    },
+    {
+      "id": "H09",
+      "advisory_id": "CVE-2026-111950",
+      "target_file": "lib/vtls/vtls_scache.c",
+      "guard_present": true
+    },
+    {
+      "id": "H10",
+      "advisory_id": "CVE-2026-80230",
+      "target_file": "lib/vtls/openssl.c",
+      "guard_present": true
+    },
+    {
+      "id": "H11",
+      "advisory_id": "CVE-2026-4873",
+      "target_file": "lib/url.c",
+      "guard_present": true
+    },
+    {
+      "id": "H12",
+      "advisory_id": "CVE-2026-87864",
+      "target_file": "lib/imap.c",
+      "guard_present": true
+    }
+  ],
+  "findings": []
+}
